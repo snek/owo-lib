@@ -100,6 +100,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -1711,7 +1712,7 @@ public class TestSelector extends StatefulWidget {
                                                                     new Label(
                                                                         LabelStyle.SHADOW,
                                                                         true,
-                                                                        contributor.displayName().copy().setStyle(contributor.displayName.copy().getStyle().withHoverEvent(new HoverEvent.ShowEntity(new HoverEvent.EntityTooltipInfo(EntityType.PLAYER, contributor.uuid, contributor.displayName))))
+                                                                        contributor.displayName().copy().setStyle(contributor.displayName.copy().getStyle().withHoverEvent(new HoverEvent.ShowEntity(new HoverEvent.EntityTooltipInfo(EntityTypes.PLAYER, contributor.uuid, contributor.displayName))))
                                                                     ),
                                                                     new RatingBar()
                                                                 )
@@ -2402,12 +2403,12 @@ public class TestSelector extends StatefulWidget {
             @Override
             public void init() {
                 this.entities = Stream.of(
-                    EntityType.HAPPY_GHAST,
-                    EntityType.ALLAY,
-                    EntityType.COW,
-                    EntityType.CREAKING,
-                    EntityType.BREEZE,
-                    EntityType.COPPER_GOLEM
+                    EntityTypes.HAPPY_GHAST,
+                    EntityTypes.ALLAY,
+                    EntityTypes.COW,
+                    EntityTypes.CREAKING,
+                    EntityTypes.BREEZE,
+                    EntityTypes.COPPER_GOLEM
                 ).<Entity>map(
                     entityType -> entityType.create(Minecraft.getInstance().level, EntitySpawnReason.MOB_SUMMONED)
                 ).toList();
@@ -2742,7 +2743,7 @@ public class TestSelector extends StatefulWidget {
                         new Padding(
                             Insets.all(5),
                             new Label(
-                                new LabelStyle(Alignment.TOP_LEFT, null, Style.EMPTY.withFont(new FontDescription.Resource(Minecraft.UNIFORM_FONT)), false),
+                                new LabelStyle(Alignment.TOP_LEFT, null, Style.EMPTY.withFont(new FontDescription.Resource(Identifier.withDefaultNamespace("uniform"))), false),
                                 true,
                                 Component.literal(jsonText)
                             )
