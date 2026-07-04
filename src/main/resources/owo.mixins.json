@@ -50,7 +50,6 @@
     "text.stapi.SystemDelegatedLanguageFixin",
     "tweaks.EulaMixin",
     "tweaks.LevelSettingsMixin",
-    "ui.CommandEncoderAccessor",
     "ui.SlotAccessor",
     "ui.SlotMixin",
     "ui.access.BlockEntityAccessor"
@@ -83,6 +82,7 @@
     "ui.ChatScreenMixin",
     "ui.CubeMapMixin",
     "ui.EditBoxMixin",
+    "ui.GuiMixin",
     "ui.GuiRendererMixin",
     "ui.MinecraftMixin",
     "ui.MultiLineEditBoxMixin",
@@ -93,7 +93,6 @@
     "ui.access.CheckboxAccessor",
     "ui.access.EditBoxAccessor",
     "ui.access.EntityRendererAccessor",
-    "ui.access.GlCommandEncoderAccessor",
     "ui.access.GuiGraphicsExtractorAccessor",
     "ui.access.MultiLineEditBoxAccessor",
     "ui.access.MultilineTextFieldAccessor",

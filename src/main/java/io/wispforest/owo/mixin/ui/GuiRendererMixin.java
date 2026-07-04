@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
-import io.wispforest.owo.mixin.ui.access.GlCommandEncoderAccessor;
 import io.wispforest.owo.ui.renderstate.BlurQuadElementRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.GuiRenderer;
@@ -38,8 +37,6 @@ public class GuiRendererMixin {
         var inputSize = new Vector2i(mainBuffer.width, mainBuffer.height);
 
         var encoder = RenderSystem.getDevice().createCommandEncoder();
-
-        ((GlCommandEncoderAccessor) ((CommandEncoderAccessor) encoder).owo$getBackend()).owo$setInRenderPass(false);
         encoder.copyTextureToTexture(
             Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture(),
             BlurQuadElementRenderState.input.getColorTexture(),
@@ -47,7 +44,6 @@ public class GuiRendererMixin {
         );
 
         var uniforms = BlurQuadElementRenderState.uniforms.write(inputSize, blurSetup.directions(), blurSetup.quality(), blurSetup.size());
-        ((GlCommandEncoderAccessor) ((CommandEncoderAccessor) encoder).owo$getBackend()).owo$setInRenderPass(true);
 
         pass.setUniform("BlurSettings", uniforms);
         pass.bindTexture("InputSampler", BlurQuadElementRenderState.inputView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
